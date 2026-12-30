@@ -85,7 +85,7 @@ export class Scene {
   part(x, y) { const h = this.aim(x, y).intersectObjects([...this.items.values()].map(i => i.hit), false).filter(q => q.object.userData.id); const n = h.find(q => q.object.userData.id && this.items.get(q.object.userData.id).p.t !== 'bb') || h[0]; return n && {id: n.object.userData.id, d: n.distance, p: n.point}; }
   wireHit(x, y) { const h = this.aim(x, y).intersectObjects(this.wroot.children, true)[0]; return h && {id: h.object.userData.wire, d: h.distance}; }
   plane(x, y, h = 0) { const v = new T.Vector3(); return this.aim(x, y).ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -h), v) && [v.x, v.y, v.z]; }
-  go(pos, tgt, anim = true) { if (!anim || matchMedia('(prefers-reduced-motion:reduce)').matches) { this.cam.position.set(...pos); this.ctl.target.set(...tgt); this.ctl.update(); this.need = true; return; } this.fly = {t: 0, a: this.cam.position.clone(), b: new T.Vector3(...pos), c: this.ctl.target.clone(), d: new T.Vector3(...tgt)}; }
+  go(pos, tgt, anim = true) { this.ctl._sphericalDelta?.set(0, 0, 0); this.ctl._panOffset?.set(0, 0, 0); if (!anim || matchMedia('(prefers-reduced-motion:reduce)').matches) { this.cam.position.set(...pos); this.ctl.target.set(...tgt); this.ctl.update(); this.need = true; return; } this.fly = {t: 0, a: this.cam.position.clone(), b: new T.Vector3(...pos), c: this.ctl.target.clone(), d: new T.Vector3(...tgt)}; }
   frame(dir, anim) { // จัดกล้องให้เห็นอุปกรณ์ทุกชิ้นในพื้นที่ที่แผงอื่นไม่บัง
     const P = []; for (const it of this.items.values()) { const {p, D} = it, [w, d, h] = D.box, a = p.rot % 2 ? d : w, b = p.rot % 2 ? w : d; for (const i of [-.5, .5]) for (const j of [-.5, .5]) for (const y of [0, h + (p.on ? D.lift : 0)]) P.push([p.x + i * a, y, p.z + j * b]); } if (!P.length) P.push([-150, 0, -40], [90, 0, 40]);
     const [l, t, r, b] = this.pad?.() || [20, 20, 20, 20], W = Math.max(80, this.w - l - r), H = Math.max(80, this.h - t - b), cam = this.cam, op = cam.position.clone(), oq = cam.quaternion.clone(), D = new T.Vector3(...dir).normalize(), c = new T.Vector3(); let d = 500; const pos = () => { cam.position.copy(c).addScaledVector(D, d); cam.lookAt(c); cam.updateMatrixWorld(); };
@@ -93,8 +93,17 @@ export class Scene {
     pos(); const e = cam.position.toArray(); cam.position.copy(op); cam.quaternion.copy(oq); cam.updateMatrixWorld(); this.go(e, c.toArray(), anim);
   }
   fit(anim = true) { this.frame([0, .68, .74], anim); }
+  /* เลื่อนกล้องให้เห็นอุปกรณ์ในพื้นที่ที่แผงไม่บัง px คือระยะห่างรูอย่างน้อยที่ต้องการ */
+  reveal(p, px = 0) {
+    const [w, d, h] = PARTS[p.t].box, a = (p.rot % 2 ? d : w) / 2, b = (p.rot % 2 ? w : d) / 2, y1 = h + (p.on ? PARTS[p.t].lift : 0), [l, t, r, m] = this.pad(), o = [p.x, y1 / 2, p.z], cam = this.cam, Q = []; this.fly = null; cam.updateMatrixWorld();
+    for (const i of [-a, a]) for (const j of [-b, b]) for (const y of [0, y1]) Q.push(this.proj([p.x + i, y, p.z + j])); const g = this.gap(o), inside = Q.every(q => q[0] > l && q[0] < this.w - r && q[1] > t && q[1] < this.h - m); if (inside && g >= px) return;
+    const v = cam.position.clone().sub(this.ctl.target).multiplyScalar(Math.min(1, px ? g / px : 1)); if (v.length() < 90) v.setLength(90); this.center(o, v);
+  }
+  center(o, v) { // วางจุด o ไว้กลางพื้นที่ที่แผงไม่บัง
+    const [l, t, r, m] = this.pad(), cam = this.cam, cp = cam.position.clone(), c = new T.Vector3(o[0], 0, o[2]); cam.position.copy(c).add(v); cam.updateMatrixWorld(); const e = this.plane((l + this.w - r) / 2, (t + this.h - m) / 2, o[1]); cam.position.copy(cp); cam.updateMatrixWorld(); if (e) { c.x += o[0] - e[0]; c.z += o[2] - e[2]; } this.go(c.clone().add(v).toArray(), c.toArray());
+  }
   gap(p) { const a = this.proj(p), b = this.proj([p[0] + 2.54, p[1], p[2]]), c = this.proj([p[0], p[1], p[2] + 2.54]); return Math.min(Math.hypot(a[0] - b[0], a[1] - b[1]), Math.hypot(a[0] - c[0], a[1] - c[1]) * 1.4); }
-  zoom(p, px) { const v = this.cam.position.clone().sub(this.ctl.target).multiplyScalar(Math.min(1, this.gap(p) / px)); if (v.length() < 50) v.setLength(50); this.go([p[0] + v.x, v.y, p[2] + v.z], [p[0], 0, p[2]]); }
+  zoom(p, px) { const v = this.cam.position.clone().sub(this.ctl.target).multiplyScalar(Math.min(1, this.gap(p) / px)); if (v.length() < 50) v.setLength(50); this.center(p, v); }
   top() { this.frame([0, 1, .004], true); }
   /* ---- จอภาพ ---- */
   oled(it, fb) { const g = it.a.c2, ox = 59, oy = 50, k = 4; g.fillStyle = '#000'; g.fillRect(0, 0, 630, 367); if (fb) { g.fillStyle = '#7fd4ff'; for (let y = 0; y < 64; y++) for (let x = 0; x < 128; x++) if (!!fb.b[y * 128 + x] !== !!fb.inv) g.fillRect(ox + x * k, oy + y * k, k - .4, k - .4); } it.a.tex.needsUpdate = true; this.need = true; }
