@@ -18,7 +18,7 @@
   <span class="sp"></span>
   <button id="undo" aria-label="ย้อนกลับ" title="ย้อนกลับ (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
   <button id="redo" aria-label="ทำซ้ำ" title="ทำซ้ำ (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="m16 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg></button>
-  <button id="more" aria-haspopup="dialog">ไฟล์และวิธีใช้</button>
+  <button id="more" aria-haspopup="dialog" aria-label="ไฟล์และวิธีใช้"><span>ไฟล์และวิธีใช้</span></button>
   <claude-share hidden><button>แชร์</button></claude-share>
 </header>
 <main>
@@ -26,20 +26,22 @@
     <canvas id="view" tabindex="0" aria-label="โต๊ะทดลอง ลากจากขาหนึ่งไปอีกขาเพื่อต่อสาย"></canvas>
     <div id="load"><b>กำลังเตรียมโต๊ะทดลอง</b><div class="bar"><i id="loadbar"></i></div><span id="loadt">กำลังโหลดโมเดล 3 มิติ</span></div>
     <div class="tools" role="toolbar" aria-label="เครื่องมือ">
-      <button id="t-wire" aria-pressed="true">ต่อสาย</button><button id="t-move" aria-pressed="false">ย้ายอุปกรณ์</button>
-      <button id="v-top">มุมบน</button><button id="v-fit">มุมโต๊ะ</button><button id="snd" aria-pressed="false">เปิดเสียง</button>
+      <button id="t-wire" aria-pressed="true">ต่อสาย</button><button id="t-move" aria-pressed="false">ย้าย<span class="wide">อุปกรณ์</span></button>
+      <button id="v-top">มุมบน</button><button id="v-fit">มุมโต๊ะ</button><button id="snd" aria-pressed="false" aria-label="เปิดเสียง"><span class="wide" id="sndt">เปิดเสียง</span><svg class="slim" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
     </div>
     <aside id="task"></aside>
     <aside id="insp" hidden></aside>
     <div id="tip" hidden></div>
     <div id="toast" role="status" aria-live="polite"></div>
+    <div id="wbar" hidden><p id="wbart"></p><button id="wb-fit">ดูทั้งโต๊ะ</button><button id="wb-x">ยกเลิก</button></div>
     <div id="tray" class="scroll" aria-label="ถาดอุปกรณ์"></div>
   </section>
   <section id="panel">
-    <nav role="tablist" aria-label="แผงควบคุม"><button role="tab" id="tab-code" aria-selected="true">โค้ด</button><button role="tab" id="tab-net" aria-selected="false">Wi-Fi และหน้าเว็บ</button><button role="tab" id="tab-mqtt" aria-selected="false">MQTT</button><button id="grow" aria-label="ขยายแผง">ขยาย</button></nav>
+    <nav role="tablist" aria-label="แผงควบคุม"><button role="tab" id="tab-desk" aria-selected="false">โต๊ะ</button><button role="tab" id="tab-code" aria-selected="true">โค้ด</button><button role="tab" id="tab-net" aria-selected="false">Wi-Fi<span class="wide"> และหน้าเว็บ</span></button><button role="tab" id="tab-mqtt" aria-selected="false">MQTT</button><button id="run2" class="go">รัน</button><button id="grow" aria-label="ขยายแผง">ขยาย</button></nav>
     <div id="p-code" class="pane">
       <div class="run"><button id="run" class="go">รันโปรแกรม</button><button id="stop">หยุด</button><button id="reset" title="ปุ่ม EN บนบอร์ด">รีเซ็ต</button><span id="stat"></span></div>
       <div id="ed"></div>
+      <div id="keys" class="scroll" role="toolbar" aria-label="เครื่องหมายที่ใช้บ่อย"></div>
       <div id="msg" hidden role="alert"></div>
       <div class="ser"><div class="serh"><b>Serial Monitor</b><span id="baud"></span><label><input type="checkbox" id="plot"> กราฟ</label><button id="clr">ล้าง</button></div><pre id="out" tabindex="0"></pre><svg id="chart" hidden></svg><form id="sform"><input type="text" id="sin" aria-label="ส่งข้อความไปที่บอร์ด" placeholder="พิมพ์แล้วส่งไปที่บอร์ด" autocomplete="off"><button>ส่ง</button></form></div>
     </div>

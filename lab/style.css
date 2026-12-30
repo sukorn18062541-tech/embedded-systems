@@ -35,7 +35,7 @@ main{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(
 #insp p{margin:2px 0 8px;line-height:1.5}#insp label{margin-top:8px}.live{font:600 15px "IBM Plex Mono","IBM Plex Sans Thai",monospace;color:var(--ok)}.live:empty{display:none}
 .sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{width:44px;padding:0;background:var(--c);border-color:var(--line)}.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
 #tip{position:absolute;left:0;top:0;background:var(--blk);color:#fff;border-radius:6px;padding:4px 10px;font-size:14px;line-height:1.45;pointer-events:none;white-space:nowrap}#tip b{display:block}#tip span{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Thai",monospace;color:var(--yel)}
-#toast{position:absolute;left:50%;bottom:116px;transform:translateX(-50%);max-width:min(560px,92%);background:var(--blk);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}#toast.on{opacity:1}#toast.bad{background:#c9201a;margin:0}#toast.ok{background:var(--yel);color:var(--blk);font-weight:600}
+#toast{position:absolute;left:50%;bottom:calc(var(--dock,106px) + 10px);transform:translateX(-50%);max-width:min(560px,92%);background:var(--blk);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}#toast.on{opacity:1}#toast.bad{background:#c9201a;margin:0}#toast.ok{background:var(--yel);color:var(--blk);font-weight:600}
 #tray{position:absolute;left:0;right:0;bottom:0;display:flex;gap:4px;padding:6px 8px;background:#17150fe6}
 #tray button{flex:none;width:92px;height:92px;padding:2px;border:0;background:transparent;color:#fff;font-size:13px;line-height:1.25;white-space:normal;display:grid;justify-items:center;align-content:start;touch-action:pan-x}#tray button:hover{background:#4a4638}#tray img{width:64px;height:54px;object-fit:contain}
 #load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;background:#aeb4b1;color:#17150f;z-index:3}#load b{font:700 24px "Chakra Petch",sans-serif}.bar{width:260px;height:10px;border-radius:5px;background:#17150f33;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#c9201a;transition:width .2s}
@@ -56,21 +56,56 @@ main{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(
 .eline{background:light-dark(#ffd9d4,#5a1f19)}.CodeMirror-hints{font:14px "IBM Plex Mono",monospace;background:var(--bg);border-color:var(--ink);z-index:20}.CodeMirror-hint{color:var(--ink)}li.CodeMirror-hint-active{background:var(--yel);color:var(--blk)}
 
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 20px;margin-bottom:16px}.pane label{margin-bottom:8px}.ck{display:flex;align-items:center;gap:8px;min-height:44px}
-.big{font:700 22px/1.4 "Chakra Petch","IBM Plex Sans Thai",sans-serif}.big[data-ok="1"]{color:var(--ok)}
+p.big{font:700 22px/1.4 "Chakra Petch","IBM Plex Sans Thai",sans-serif}p.big[data-ok="1"]{color:var(--ok)}
 .phone{border:10px solid var(--blk);border-radius:26px;overflow:hidden;max-width:400px;margin:10px auto 20px;background:#fff;height:470px;display:grid;grid-template-rows:auto minmax(0,1fr)}
 :root[data-theme=dark] .phone{border-color:#4a4638}.phone form{display:flex;gap:6px;padding:8px;background:#e9e6da}.phone input{background:#fff;color:#17150f;border-color:#bbb6a4;font-size:16px}.phone button{color:#17150f;border-color:#17150f}
 #b-body{display:grid;color:#17150f}#b-body p{padding:20px;margin:auto;text-align:center}iframe{border:0;width:100%;height:100%;background:#fff}
 #real{border-top:3px solid var(--ink);padding-top:12px}#r-form,#m-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}#r-form label,#m-form label{flex:1 1 150px;margin:0}
 .log{margin-top:12px;max-height:320px;overflow:auto;border-top:1px solid var(--line)}.log div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font:14px/1.5 "IBM Plex Mono","IBM Plex Sans Thai",monospace}.log span{overflow-wrap:anywhere;color:var(--mute)}
-dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(760px,94vw);max-height:88dvh;padding:20px 22px;overflow:auto}dialog::backdrop{background:#000a}dialog form{margin-top:14px}dialog li{margin:4px 0}textarea{font-size:14px}
+dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(760px,94vw);max-height:88dvh;padding:20px 22px;overflow:auto}dialog:focus{outline:0}dialog::backdrop{background:#000a}dialog form{margin-top:14px}dialog li{margin:4px 0}textarea{font-size:14px}
 .labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 24px}.labs button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;text-align:start;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 4px;white-space:normal;font-weight:400;line-height:1.5}.labs b{font:700 30px/1.1 "Chakra Petch",sans-serif}.labs strong{display:block;font-size:16.5px}.labs button:hover,.labs [aria-current=true]{background:var(--yel);color:var(--blk)}
 
 body.remote main{grid-template-columns:minmax(0,1fr)}body.remote #stage,body.remote #p-net .grid2,body.remote #panel nav,body.remote #r-info{display:none}body.remote .phone{height:max(420px,calc(100dvh - 330px));max-width:520px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,54fr) minmax(0,46fr)}body.big main{grid-template-rows:0 minmax(0,1fr)}body.remote main{grid-template-rows:minmax(0,1fr)}#panel{border:0;border-top:3px solid var(--blk)}#grow{display:block}
-.top{gap:5px;padding:4px 8px}.top h1{display:none}#more{padding-inline:10px;flex:none;font-size:14px}#undo,#redo{flex:none}.tools{top:58px;right:6px;left:auto;max-width:112px;gap:4px}.tools button{font-size:13.5px;padding:4px 9px;min-height:40px}#task{left:6px;top:6px;width:min(300px,calc(100% - 12px));max-height:calc(100% - 92px);z-index:1}#tray button{width:78px;height:76px;font-size:12.5px}#tray img{height:38px;width:48px}#insp{left:6px;right:6px;top:auto;bottom:90px;width:auto;max-height:60%;z-index:2}#toast{bottom:96px;width:92%}.ser{flex-basis:44%}body:not(.big) #sform{display:none}.serh{padding-inline:10px}#panel nav button{padding-inline:11px}}
-@media(max-width:900px) and (orientation:landscape){main{grid-template-columns:minmax(0,1fr) minmax(0,46%);grid-template-rows:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #pick{flex:0 1 auto}.top .sp{flex:1 0 0}
 #task,#tray{scrollbar-width:thin;scrollbar-color:#77705a transparent}#tray{overflow-x:auto}
-
 .back{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#fff;font-weight:600}
+
+/* ส่วนที่มีเฉพาะบนโทรศัพท์ */
+.slim,#wbar,#tab-desk,#run2,#keys,#task em{display:none}
+#stage,.tools,#panel nav{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}html{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* โทรศัพท์แนวตั้งและแนวนอน เงื่อนไขนี้ต้องตรงกับ PH ใน main.js */
+@media(max-width:900px),(max-height:500px){
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,42fr) minmax(0,58fr)}
+body.desk:not(.remote) main{grid-template-rows:minmax(0,1fr) auto}body.big main,body.kb main{grid-template-rows:0 minmax(0,1fr)}body.remote main{grid-template-rows:minmax(0,1fr)}
+.wide{display:none}.slim{display:block}
+.top{gap:5px;padding:4px 8px}.top h1{display:none}#undo,#redo{flex:none}#more{flex:none;width:44px;padding:0}#more span{display:none}#more::before{content:"?";font:700 20px "Chakra Petch",sans-serif}
+#panel{border:0;grid-template-rows:minmax(0,1fr) auto}#panel nav{order:9;border-top:2px solid var(--blk);align-items:stretch}#panel nav button{padding-inline:12px;min-height:50px;border-bottom:0;border-top:4px solid transparent}#panel nav [aria-selected=true]{border-color:var(--red)}
+#tab-desk,#run2,#grow{display:block}#panel nav #run2{margin:4px 6px 4px auto;min-height:42px;border:2px solid var(--ink);border-radius:6px;padding-block:0;min-width:64px}#panel nav #run2.go{border-color:var(--yel)}#grow{margin:0}
+#panel[data-t=code] #grow{margin-inline-start:auto}body:not(.desk) #panel[data-t=code] #run2{display:none}
+body.desk:not(.remote) .pane,body.desk #grow{display:none!important}body.desk:not(.remote) #panel{grid-template-rows:auto}body.desk #panel nav [aria-selected=true]:not(#tab-desk){border-color:transparent;background:none}
+.tools{top:68px;left:6px;right:6px;max-width:none;flex-wrap:nowrap;justify-content:flex-start;gap:5px}.tools button{font-size:14px;padding:4px 11px;min-height:44px}#t-move{margin-inline-end:auto}#snd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}#snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}
+#task{left:6px;right:6px;top:6px;width:auto;max-height:calc(100% - 12px);z-index:2;background:#17150ff5;padding:2px 12px}#task .fold{flex-wrap:wrap;gap:0 10px;padding:4px 0;min-height:52px;align-content:center}#task .fold b{font-size:15.5px;flex:1}#task em{display:block;flex:1 0 100%;font-style:normal;font-weight:400;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tray button{width:78px;height:78px;font-size:12.5px}#tray img{height:40px;width:52px}
+#insp{left:0;right:0;top:auto;bottom:0;width:auto;max-height:62%;border-radius:12px 12px 0 0;padding:8px 12px 10px;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;box-shadow:0 -3px 14px #0004}
+#insp h2{font-size:17px}#insp p{margin:0;font-size:14px}#insp p:not(.live,.keep){display:none}#insp .live{flex:1 1 45%;margin-inline-end:60px;font-size:14px}#insp .keep{flex:1 1 50%;margin-inline-end:60px}#insp .row{margin:0}#insp .sw{flex-wrap:nowrap;flex:0 1 auto}#insp .sw button{flex:0 1 44px;min-width:32px}#insp label{margin:0;flex:1 1 140px;font-size:14px}#insp [data-a=x]{position:absolute;top:0;right:4px;border-color:transparent}
+#stage:has(#insp:not([hidden])) #tray{visibility:hidden}
+#wbar{display:flex;position:absolute;inset:auto 0 0;align-items:center;gap:6px;padding:10px;min-height:84px;background:var(--blk);color:#fff;z-index:2}#wbar p{flex:1;margin:0;font-size:14.5px;line-height:1.4}#wbar b{display:block;color:var(--yel)}#wbar button{color:#fff;border-color:#fff;padding-inline:10px}
+body.wiring #insp,body.wiring #tray{visibility:hidden}
+#toast{width:max-content;max-width:94%;font-size:15px;padding:8px 14px;z-index:2}
+body:not(.desk) #tray,body:not(.desk) #task{display:none}body:not(.desk) .tools{top:6px}
+.ser{flex-basis:40%}body:not(.big) #sform{display:none}.serh{padding-inline:10px}.run{padding:5px 10px}
+body.kb{grid-template-rows:minmax(0,1fr)}body.kb .top,body.kb #panel nav,body.kb.edf .ser{display:none}
+body.kb.edf #keys{display:flex;order:5;gap:4px;padding:4px 6px;background:var(--soft)}#keys button{flex:none;width:42px;padding:0;border-width:1px;font:600 18px "IBM Plex Mono",monospace}
+dialog{padding:16px;width:96vw;max-width:none}
+}
+@media(max-width:900px) and (orientation:landscape),(max-height:500px) and (orientation:landscape){
+main{grid-template-rows:minmax(0,1fr)}body:not(.desk,.big,.kb,.remote) main{grid-template-columns:minmax(0,1fr) minmax(0,54%);grid-template-rows:minmax(0,1fr)}
+.top{padding-block:1px}.top button{min-height:40px}#panel nav button{min-height:44px}#panel nav #run2{min-height:38px;margin-block:3px}
+.tools{left:auto}#task{right:auto;width:min(330px,44%)}.desk .tools{top:6px}#tray button{height:66px}#tray img{height:32px}
+.desk #insp{left:auto;top:0;width:270px;max-height:none;border-radius:12px 0 0 0;align-content:flex-start}.desk #stage:has(#insp:not([hidden])) .tools{display:none}.desk #stage:has(#insp:not([hidden])) #tray{visibility:visible;right:270px}#insp label{flex-basis:100%}
+.desk #insp .live{flex-basis:100%}#toast{bottom:10px}
+body.big #p-code{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,3fr) minmax(0,2fr)}body.big #p-code>*{grid-column:1}body.big #p-code .ser{grid-area:1/2/-1/3;border-top:0;border-inline-start:3px solid var(--ink)}body.big.kb.edf #p-code{grid-template-columns:minmax(0,1fr) 0}
+}
+/* กันหน้าจอซูมเองเมื่อแตะช่องโค้ดบน iPhone */
+@supports(-webkit-touch-callout:none){@media(max-width:900px),(max-height:500px){.CodeMirror{font-size:16px}}}
