@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>โต๊ะทดลองวงจร 3D</title>
+<meta name="claude:search" content="Thai-language 3D electronics workbench for learning embedded systems with the ESP32. Students place realistic parts on a desk and breadboard, drag jumper wires between real pins, write Arduino C++ and run it against a simulated circuit. The virtual board joins a Wi-Fi router, serves web pages to a phone view and talks MQTT. Also known as a circuit simulator, virtual lab or Arduino simulator, in black, yellow and wood tones.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="vendor/cm/codemirror.css">
+<link rel="stylesheet" href="vendor/cm/show-hint.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../index.html#lab">บทเรียน</a>
+  <h1>โต๊ะทดลองวงจร 3D</h1>
+  <button id="pick" aria-haspopup="dialog"><span id="pickt">เลือกใบงาน</span></button>
+  <span class="sp"></span>
+  <button id="undo" aria-label="ย้อนกลับ" title="ย้อนกลับ (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button id="redo" aria-label="ทำซ้ำ" title="ทำซ้ำ (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="m16 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button id="more" aria-haspopup="dialog">ไฟล์และวิธีใช้</button>
+  <claude-share hidden><button>แชร์</button></claude-share>
+</header>
+<main>
+  <section id="stage" aria-label="โต๊ะทดลอง 3 มิติ">
+    <canvas id="view" tabindex="0" aria-label="โต๊ะทดลอง ลากจากขาหนึ่งไปอีกขาเพื่อต่อสาย"></canvas>
+    <div id="load"><b>กำลังเตรียมโต๊ะทดลอง</b><div class="bar"><i id="loadbar"></i></div><span id="loadt">กำลังโหลดโมเดล 3 มิติ</span></div>
+    <div class="tools" role="toolbar" aria-label="เครื่องมือ">
+      <button id="t-wire" aria-pressed="true">ต่อสาย</button><button id="t-move" aria-pressed="false">ย้ายอุปกรณ์</button>
+      <button id="v-top">มุมบน</button><button id="v-fit">มุมโต๊ะ</button><button id="snd" aria-pressed="false">เปิดเสียง</button>
+    </div>
+    <aside id="task"></aside>
+    <aside id="insp" hidden></aside>
+    <div id="tip" hidden></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="tray" class="scroll" aria-label="ถาดอุปกรณ์"></div>
+  </section>
+  <section id="panel">
+    <nav role="tablist" aria-label="แผงควบคุม"><button role="tab" id="tab-code" aria-selected="true">โค้ด</button><button role="tab" id="tab-net" aria-selected="false">Wi-Fi และหน้าเว็บ</button><button role="tab" id="tab-mqtt" aria-selected="false">MQTT</button><button id="grow" aria-label="ขยายแผง">ขยาย</button></nav>
+    <div id="p-code" class="pane">
+      <div class="run"><button id="run" class="go">รันโปรแกรม</button><button id="stop">หยุด</button><button id="reset" title="ปุ่ม EN บนบอร์ด">รีเซ็ต</button><span id="stat"></span></div>
+      <div id="ed"></div>
+      <div id="msg" hidden role="alert"></div>
+      <div class="ser"><div class="serh"><b>Serial Monitor</b><span id="baud"></span><label><input type="checkbox" id="plot"> กราฟ</label><button id="clr">ล้าง</button></div><pre id="out" tabindex="0"></pre><svg id="chart" hidden></svg><form id="sform"><input type="text" id="sin" aria-label="ส่งข้อความไปที่บอร์ด" placeholder="พิมพ์แล้วส่งไปที่บอร์ด" autocomplete="off"><button>ส่ง</button></form></div>
+    </div>
+    <div id="p-net" class="pane" hidden></div>
+    <div id="p-mqtt" class="pane" hidden></div>
+  </section>
+</main>
+<dialog id="dlg"></dialog>
+<script>
+window.createImageBitmap = undefined; // ให้ GLTFLoader โหลดภาพผ่าน <img> ซึ่งหน้าเว็บอนุญาต
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<script src="vendor/cm/codemirror.js"></script>
+<script src="vendor/cm/clike.js"></script>
+<script src="vendor/cm/show-hint.js"></script>
+<script src="vendor/cm/matchbrackets.js"></script>
+<script src="vendor/cm/closebrackets.js"></script>
+<script src="vendor/cm/comment.js"></script>
+<script src="font.js"></script>
+<script src="cpp.js"></script>
+<script src="circuit.js"></script>
+<script src="esp.js"></script>
+<script src="labs.js"></script>
+<script src="sketches.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
